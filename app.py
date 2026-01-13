@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request, render_template
 
 app = Flask(__name__)
 
-waiting_list = None # TODO: Add data structure
+waiting_list = [] TODO: Add data structure
 next_id = 1
 
 @app.route('/')
@@ -17,9 +17,13 @@ def add_to_waiting_list():
     if 'name' in data:
         # TODO: Create guest to add to waiting list 
         # data['name'] holds the name of the guest to add to the list
-        guest = None
-        # TODO: Add guest to waiting list
         next_id += 1
+        guest = {
+            'id' : next_id,
+            'name' : data['name']
+        }
+        # TODO: Add guest to waiting list
+        waiting_list.append(guest)
         return jsonify({"message": "Guest added", "reservation": guest}), 201
     else:
         return jsonify({"message": "Name is required"}), 400
@@ -28,7 +32,7 @@ def add_to_waiting_list():
 def seat_guest():
     if waiting_list:
         # TODO: Seat first guest on waiting list
-        processed_guest = None
+        processed_guest = waiting_list.pop(0)
         return jsonify({"message": "Guest seated", "seated_guest": processed_guest}), 200
     else:
         return jsonify({"message": "No guests in the queue"}), 200
